@@ -98,7 +98,12 @@ public class WebSecurityConfig {
                 .map(String::trim)
                 .filter(origine -> !origine.isEmpty())
                 .toList();
-        if (originesAutorisees.isEmpty() || originesAutorisees.contains(CorsConfiguration.ALL)) {
+        if (originesAutorisees.isEmpty()) {
+            throw new IllegalStateException("Demarrage refuse : la variable d'environnement PROXYMED_CORS_ORIGINS "
+                    + "est absente ou vide. Listez les origines du front separees par des virgules "
+                    + "(ex. : https://mon-front.web.app,https://mon-front.firebaseapp.com).");
+        }
+        if (originesAutorisees.contains(CorsConfiguration.ALL)) {
             throw new IllegalStateException("PROXYMED_CORS_ORIGINS doit lister des origines explicites (jamais \"*\")");
         }
 

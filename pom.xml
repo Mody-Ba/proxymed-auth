@@ -108,6 +108,8 @@
 	</dependencies>
 
 	<build>
+		<!-- Nom fixe du jar executable (target/proxymed_auth.jar), utilise par le Procfile Heroku. -->
+		<finalName>proxymed_auth</finalName>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>

@@ -47,6 +47,11 @@ public class JwtUtils {
 
     @PostConstruct
     public void init() {
+        if (jwtSecret == null || jwtSecret.isBlank()) {
+            throw new IllegalStateException("Demarrage refuse : la variable d'environnement PROXYMED_JWT_SECRET "
+                    + "est absente ou vide. Definissez un secret aleatoire d'au moins "
+                    + TAILLE_MIN_SECRET_OCTETS + " caracteres (ex. : openssl rand -base64 48).");
+        }
         byte[] secret = jwtSecret.getBytes(StandardCharsets.UTF_8);
         if (secret.length < TAILLE_MIN_SECRET_OCTETS) {
             throw new IllegalStateException("jwt.secret (variable PROXYMED_JWT_SECRET) doit faire au moins "
